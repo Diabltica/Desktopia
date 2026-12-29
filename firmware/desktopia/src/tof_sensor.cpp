@@ -1,6 +1,7 @@
 #include "tof_sensor.h"
-#include "debug.h"
 #include <Wire.h>
+#include "board_pins.h"
+#include "debug.h"
 
 static_assert((TOF_FILTER_WINDOW % 2) == 1 && TOF_FILTER_WINDOW >= 1 && TOF_FILTER_WINDOW <= 9, "TOF_FILTER_WINDOW must be odd, 1..9");
 
@@ -22,11 +23,11 @@ bool Vl53l1Driver::setPads2v8() {
   return true;
 }
 
-TofSensor::TofSensor() : _sensor(&Wire, -1) {}   // XSHUT is pulled up on the board, not wired to the MCU
+TofSensor::TofSensor() : _sensor(&TOF_WIRE, -1) {}   // XSHUT is pulled up on the board, not wired to the MCU
 
 bool TofSensor::ping() {
-  Wire.beginTransmission(kAddr7bit);
-  return Wire.endTransmission() == 0;
+  TOF_WIRE.beginTransmission(kAddr7bit);
+  return TOF_WIRE.endTransmission() == 0;
 }
 
 bool TofSensor::begin() {

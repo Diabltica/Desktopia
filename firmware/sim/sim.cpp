@@ -4,7 +4,7 @@
 //   HMI board (RP2040):        hmi_app, display, gc9a01, ui_text
 //   both:                      firmware/shared/hmi_link/hmi_protocol
 // against mocks of the Arduino cores and of the RP2040 SDK (GPIO, PWM, watchdog, repeating timer), a simulated desk, a
-// noisy ToF sensor, the switched driver supply (Q5), an INA226 with its ALERT line on GP7, an RS-485 bus (cord plugged / unplugged, data pair cut, A/B swapped by a reversed cord,
+// noisy ToF sensor, the switched driver supply (Q5), an INA226 with its ALERT line (I_ALERT), two I2C buses, an RS-485 bus (cord plugged / unplugged, data pair cut, A/B swapped by a reversed cord,
 // corrupted bytes) and a GC9A01 emulator that rebuilds the screen pixel by pixel. The two cores of the RP2040 are run
 // one after the other at every simulated millisecond.
 #include <Arduino.h>
@@ -61,7 +61,7 @@ static repeating_timer_t* g_timers[4];              // add_repeating_timer_ms(),
 static int g_timerCount = 0;
 static unsigned g_supplyCutUnderLoad = 0;           // driver supply switched off by the loop with the PWM running
 SPIClass SPI;
-TwoWire Wire;
+TwoWire Wire(0), Wire1(1);
 EEPROMClass EEPROM;
 SerialMock Serial;
 SimTof* g_simTof = nullptr;
@@ -114,7 +114,7 @@ static double pwmDuty() {
 }
 static bool supplySwitchOn() { return g_pinLevel[pins::MOTOR_POWER]; }   // Q5 gate driven (MOTOR_PWR high)
 
-// I_ALERT (GP7): open drain, pulled up by R25. A falling edge runs the handler attached to its interrupt.
+// I_ALERT: open drain, pulled up by R25. A falling edge runs the handler attached to its interrupt.
 static void setAlertLine(bool low) {
   uint8_t old = g_pinLevel[pins::I_ALERT];
   g_pinLevel[pins::I_ALERT] = low ? LOW : HIGH;
@@ -332,7 +332,7 @@ struct SimIna {
     bool over = (mask & 0x8000) && shunt > (int16_t)limit;
     if (mask & 0x0001) { if (over) aff = true; }     // LEN: stays set until Mask / Enable is read
     else aff = over;
-    setAlertLine(alertActive());                     // a falling edge runs the GP7 handler right here
+    setAlertLine(alertActive());                     // a falling edge runs the I_ALERT handler right here
   }
   uint16_t read() {
     switch (ptr) {
@@ -369,15 +369,18 @@ static const uint16_t kInaLimit = (uint16_t)((uint32_t)MOTOR_CURRENT_LIMIT_MA * 
 static const uint16_t kInaMask = 0x8001;
 
 // ------------------------------------------------------------------------------------------------
-//  I2C bus: VL53L1CB (its registers go through the mocked ST driver below) and INA226
+//  I2C: VL53L1CB (its registers go through the mocked ST driver below) and INA226, each on its own bus.
+//  Each one answers only on the controller its pins are wired to (board_pins.h): SDA on GP4k = I2C0, GP4k+2 = I2C1.
 // ------------------------------------------------------------------------------------------------
 static bool g_tofPresent = true;
+static const uint8_t kTofBus = (uint8_t)pins::i2cOfSda(pins::TOF_SDA);
+static const uint8_t kInaBus = (uint8_t)pins::i2cOfSda(pins::INA_SDA);
 
 void TwoWire::beginTransmission(uint8_t a) { _addr = a; _txLen = 0; }
 size_t TwoWire::write(uint8_t b) { if (_txLen < 8) _tx[_txLen++] = b; return 1; }
 uint8_t TwoWire::endTransmission(uint8_t) {
-  if (_addr == ((TOF_I2C_ADDR_8BIT >> 1) & 0x7F)) return g_tofPresent ? 0 : 2;
-  if (_addr == INA226_I2C_ADDR) {
+  if (_addr == ((TOF_I2C_ADDR_8BIT >> 1) & 0x7F) && _hw == kTofBus) return g_tofPresent ? 0 : 2;
+  if (_addr == INA226_I2C_ADDR && _hw == kInaBus) {
     if (!g_ina.present) return 2;
     if (_txLen >= 1) g_ina.ptr = _tx[0];
     if (_txLen == 3) g_ina.write(_tx[0], (uint16_t)((_tx[1] << 8) | _tx[2]));
@@ -387,7 +390,7 @@ uint8_t TwoWire::endTransmission(uint8_t) {
 }
 uint8_t TwoWire::requestFrom(uint8_t a, uint8_t n) {
   _rxLen = 0; _rxPos = 0;
-  if (a == INA226_I2C_ADDR && g_ina.present) {
+  if (a == INA226_I2C_ADDR && _hw == kInaBus && g_ina.present) {
     uint16_t v = g_ina.read();
     _rx[0] = (uint8_t)(v >> 8); _rx[1] = (uint8_t)v;
     _rxLen = n < 2 ? n : 2;
@@ -404,8 +407,9 @@ struct SimTof {
   uint8_t padI2c = 0, padGpio = 0;                 // 0x2E / 0x2F: bit 0 set = 2V8 I/O mode
   unsigned violations = 0, calls = 0;
 } g_tof;
-int8_t simTofCall(const char* what) {
+int8_t simTofCall(const TwoWire* bus, const char* what) {
   g_tof.calls++;
+  if (bus->hwIndex() != kTofBus) { g_tof.violations++; printf("  [VIOLATION] ST driver on the wrong I2C bus (%s)\n", what); return -1; }
   if (!g_tofPresent) { g_tof.violations++; printf("  [VIOLATION] ST driver entered while the sensor does not ACK (%s)\n", what); return -1; }
   return 0;
 }
@@ -489,7 +493,7 @@ struct World {
     if (supplyReady() && d > dutyThreshold) v = vMaxMmS * (d - dutyThreshold) / (kMaxDuty - dutyThreshold);
     if (jam) v = 0;
     amps = supplyReady() ? d / kMaxDuty * (jam ? jamA : runA) : 0.0;
-    g_ina.step1ms(amps);                                                  // may run the GP7 handler before the next loop
+    g_ina.step1ms(amps);                                                  // may run the I_ALERT handler before the next loop
     h += (dirUp() ? 1.0 : -1.0) * polarity * v * 0.001;
     if (h < mechMin) h = mechMin;
     if (h > mechMax) h = mechMax;
@@ -1069,7 +1073,7 @@ static void testMotorSupply() {
 }
 
 static void testOvercurrent() {
-  printf("\n[overcurrent] INA226 alert on GP7: PWM and driver supply cut in the interrupt, fault, recovery\n");
+  printf("\n[overcurrent] INA226 alert (I_ALERT): PWM and driver supply cut in the interrupt, fault, recovery\n");
   Rig r(900.0);
   int n = digitalPinToInterrupt(pins::I_ALERT);
   check(n >= 0 && g_isr[n] && g_isrMode[n] == FALLING, "I_ALERT is not on an external interrupt (falling edge)");
@@ -1119,7 +1123,7 @@ static void testOvercurrent() {
   Rig r2(900.0);
   r2.run(400);
   r2.press(UP); r2.run(1500);
-  g_isr[n]();                                            // GP7 interrupt handler
+  g_isr[n]();                                            // I_ALERT interrupt handler
   r2.motor.update(g_now + 1);
   check(pwmDuty() == 0.0 && !supplySwitchOn(), "Motor::update() undid the interrupt cut (duty %.3f, supply %d)", pwmDuty(), supplySwitchOn());
   r2.run(5);

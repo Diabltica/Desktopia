@@ -104,7 +104,7 @@
 #define MOTOR_POWER_IDLE_OFF_MS    300000UL   // motor unused for this long → driver supply cut (5 min)
 #endif
 #ifndef MOTOR_CURRENT_LIMIT_MA
-#define MOTOR_CURRENT_LIMIT_MA     8000   // INA226 alert threshold: PWM and driver supply cut at once (GP7 interrupt).
+#define MOTOR_CURRENT_LIMIT_MA     8000   // INA226 alert threshold: PWM and driver supply cut at once (I_ALERT interrupt).
                                           // Measure the normal current (DEBUG_SERIAL logs it) and set ~1.5x its peak
 #endif
 #ifndef CURRENT_MONITOR_REQUIRED

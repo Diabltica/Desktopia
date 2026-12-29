@@ -60,7 +60,7 @@ firmware/
     src/buttons.*                debounce + short / long press
     src/tof_sensor.*             VL53L1CB via the ST driver (STM32duino VL53L1X lib) + median filter
     src/motor.*                  DIR + PWM slice, soft start / soft stop, direction-change protection, driver supply
-    src/current_monitor.*        INA226: alert threshold, GP7 interrupt handler that cuts the motor, current reading
+    src/current_monitor.*        INA226: alert threshold, I_ALERT interrupt handler that cuts the motor, current reading
     src/presets.*                EEPROM emulation in flash (magic + version + CRC-8)
     src/desk_controller.*        state machine, speed profile, safety checks
     src/watchdog.*               timer interrupt cuts the PWM at 500 ms, the RP2040 watchdog resets at 1 s
@@ -122,24 +122,27 @@ to, and once the cord is back a message would only state the obvious.
 
 Motherboard (`hardware/desktopia/desktopia.kicad_sch`):
 
-| Function | Schematic (label, or wire to) | GPIO (QFN pin) | Firmware |
+| Function | Schematic label | GPIO (QFN pin) | Firmware |
 |---|---|---|---|
-| Motor PWM | `Mpwm` (J6-2, JP3 → U7 EN) | GP8 (11) | PWM slice 4 A |
-| Motor DIR | `Mdir` (J6-1, JP2 → U7 PH) | GP9 (12) | HIGH = up (`MOTOR_DIR_UP_LEVEL`) |
-| Motor driver supply | `MOTOR_PWR` (Q4 → Q5, J5) | GP12 (15) | HIGH = driver powered |
-| Motor current alert | `I_ALERT` (U6-3, INA226) | GP7 (9) | falling edge: PWM and driver supply cut |
-| Bridge sleep / fault | `nSLEEP` / `nFAULT` (U7) | GP10 (13) / GP11 (14) | not driven yet: the bridge sleeps |
-| ToF data ready | `TOF_INT` (U3 GPIO1, through Q3) | GP6 (8) | not used yet (the ToF is polled over I2C) |
-| I2C SDA / SCL | `SDA` / `SCL` | GP4 (6) / GP5 (7) | Wire (I2C0) |
-| RS-485 RO → RX | wire to U5-1 (RO) | GP17 (28) | Serial1 (UART0) |
-| RS-485 DE + /RE | wire to U5-2, U5-3 | GP18 (29) | HIGH = drive the bus |
-| RS-485 DI ← TX | wire to U5-4 (DI) | GP28 (40) | Serial1 (UART0) |
-| SWD | TP4 SWCLK, TP7 SWDIO | – | debug probe (+ TP11 RUN, TP12 GND) |
+| Motor PWM | `Mpwm` (J6-2, JP3 → U7 EN) | GP17 (28) | PWM slice 0 B |
+| Motor DIR | `Mdir` (J6-1, JP2 → U7 PH) | GP16 (27) | HIGH = up (`MOTOR_DIR_UP_LEVEL`) |
+| Motor driver supply | `MOTOR_PWR` (Q4 → Q5, J5) | GP20 (31) | HIGH = driver powered |
+| Motor current alert | `I_ALERT` (U6-3, INA226) | GP27 (39) | falling edge: PWM and driver supply cut |
+| Bridge sleep / fault | `nSLEEP` / `nFAULT` (U7) | GP18 (29) / GP19 (30) | not driven yet: the bridge sleeps |
+| ToF data ready | `TOF_INT` (U3 GPIO1, through Q3) | GP11 (14) | not used yet (the ToF is polled over I2C) |
+| ToF I2C SDA / SCL | `TOF_SDA` / `TOF_SCL` (Q2 / Q1 → U3) | GP12 (15) / GP13 (16) | `TOF_WIRE` = Wire (I2C0) |
+| INA226 I2C SDA / SCL | `INA_SDA` / `INA_SCL` (U6) | GP26 (38) / GP23 (35) | `INA_WIRE` = Wire1 (I2C1) |
+| RS-485 RO → RX | `RX` (U5-1, RO) | GP9 (12) | `HMI_SERIAL` = Serial2 (UART1) |
+| RS-485 DE + /RE | `DE` (U5-2, U5-3) | GP8 (11) | HIGH = drive the bus |
+| RS-485 DI ← TX | `TX` (U5-4, DI) | GP4 (6) | `HMI_SERIAL` = Serial2 (UART1) |
 
-Free: GP0-GP3, GP13-GP16, GP19-GP27, GP29. Any GPIO takes an interrupt (`attachInterrupt()`).
-I2C: VL53L1CB at `0x29` (`0x52` in 8-bit notation) behind the BSS138 level shifters Q1 / Q2 (2.8 V side, pull-ups to
-its AVDD); INA226 current monitor U6 at `0x40` (A0 = A1 = GND) on the 3.3 V side, pull-ups R1 / R5 to +3V3. After
-the ST init, the firmware puts the sensor's I2C and GPIO1 pads in 2V8 mode (bit 0 of 0x2E / 0x2F) and reads them
+Free: GP0-GP3, GP5-GP7, GP10, GP14, GP15, GP21, GP22, GP24, GP25, GP28, GP29. Any GPIO takes an interrupt
+(`attachInterrupt()`). The map follows the PCB placement (hardware README, *PCB*); `board_pins.h` checks at compile time
+that the I2C and UART pins belong to the controller of `TOF_WIRE`, `INA_WIRE` and `HMI_SERIAL`.
+I2C: two buses, one per sensor, so that a ToF holding its bus low cannot blind the current monitor. VL53L1CB at `0x29`
+(`0x52` in 8-bit notation) on I2C0, behind the BSS138 level shifters Q1 / Q2 (2.8 V side, pull-ups to its AVDD; R1 / R5
+to +3V3 on the RP2040 side); INA226 current monitor U6 at `0x40` (A0 = A1 = GND) on I2C1, pull-ups R33 / R34 to +3V3.
+After the ST init, the firmware puts the sensor's I2C and GPIO1 pads in 2V8 mode (bit 0 of 0x2E / 0x2F) and reads them
 back. The INA226 measures the motor supply across the 2 mΩ shunt R23 (±41 A full scale,
 1.25 mA/bit with a calibration of 2048). The firmware programs its alert threshold and checks its settings every second.
 The 5 V sent to the HMI board goes through the PTC F1 (500 mA). R14 / R17 (4.7 kΩ) bias the bus when nobody drives
@@ -153,7 +156,6 @@ HMI board (`hardware/desktopia_HMI/desktopia_HMI.kicad_sch`, RP2040):
 | SW2 Up / SW3 Down | `BTN_UP` / `BTN_DOWN` | GP11 / GP12 |
 | SW4-SW6 Preset 1-3 | `BTN_PRESET1..3` | GP13 / GP14 / GP15 |
 | Screen CS / SCK / MOSI / DC / RST | `LCD_*` | GP17 / GP18 / GP19 / GP20 / GP21 (SPI0) |
-| SWD | `SWCLK` / `SWDIO` | TP4 / TP3 (+ RUN on TP2, GND on TP1) |
 
 Buttons switch to GND, with the RP2040 internal pull-ups, and are debounced on the HMI board (15 ms). The screen is still
 powered from the 5 V (the module regulates its own 3.3 V); its logic is now 3.3 V from the RP2040.
@@ -175,7 +177,8 @@ pio device monitor
 First flash of a new motherboard: hold **BOOT1**, press **RST1** (or plug the USB-C cable), release BOOT1. The board
 shows up as a USB drive (RPI-RP2): run `pio run -t upload` or copy `firmware.uf2` onto it. The USB-C port powers the
 +5V rail through D5 (the logic, the sensor and the HMI board through the cord, not the motor): no 24 V is needed to
-flash or to work on the firmware. With 24 V present the TPS5430 takes over. SWD: TP4 (SWCLK) / TP7 (SWDIO).
+flash or to work on the firmware. With 24 V present the TPS5430 takes over. SWD is not
+brought out on either board.
 
 HMI board (from `desktopia_HMI/`, the RP2040 platform and toolchain are downloaded on the first build):
 
@@ -185,8 +188,7 @@ pio run -t upload                         # board in bootloader mode, see below
 ```
 
 First flash of a new HMI board: hold **BOOT** (SW1), plug the USB-C cable, release BOOT. The board shows up as a USB
-drive (RPI-RP2), then run `pio run -t upload` or copy `firmware.uf2` onto the drive. Later updates: the same, or SWD
-through TP4 (SWCLK) / TP3 (SWDIO) with a debug probe.
+drive (RPI-RP2), then run `pio run -t upload` or copy `firmware.uf2` onto the drive. Later updates: the same.
 
 Dependencies: the ST driver (`stm32duino/VL53L1X` 2.0.1, ULD), pinned to its tag; Max Gerhardt's
 `platform-raspberrypi` with Earle Philhower's arduino-pico core for both boards.
@@ -296,7 +298,7 @@ In the **motor** wire it is the average motor current. In the **supply** wire it
 ## Built-in protections
 
 - Motor current: the INA226 compares each averaged sample (every 8.8 ms) with `MOTOR_CURRENT_LIMIT_MA` by itself
-  and pulls `I_ALERT` low. The GP7 interrupt then cuts the PWM and the driver supply at once, with register writes
+  and pulls `I_ALERT` low. The `I_ALERT` interrupt then cuts the PWM and the driver supply at once, with register writes
   only, without waiting for the loop. The loop cannot switch them back on before it has seen the alert. Then
   **OVERCURRENT** screen, back to normal after 2.5 s once every button is released. Simulated: cut 12 ms after the
   current crosses the limit.
@@ -339,7 +341,7 @@ still to do and the known issues (TPS5430 ENA, 5 V loop to measure).
 - **HMI board build** with PlatformIO (platform-raspberrypi, arduino-pico core), `-Wall -Wextra` with no warnings.
 - **PC simulation** (`sim/run.sh`, 923 checks passed) of the real sources of **both** boards against a simulated desk,
   mocks of the RP2040 SDK (GPIO override, PWM slice, repeating timer, watchdog),
-  a noisy ToF (outliers and invalid values included), an INA226 with its alert line on GP7, the switched driver
+  a noisy ToF (outliers and invalid values included), an INA226 with its alert line, two I2C buses (each sensor answers only on its own), the switched driver
   supply, a simulated RS-485 bus and cord, buttons with bounce and an emulated GC9A01 screen. Covered: PWM ramps and ceiling, DIR direction, presets (short / long press, EEPROM, gauge), recall accuracy
   (standard deviation ≈ 2.3 mm with 1-3 mm sensor noise), end stops, faults, `millis()` rollover, screen rendering,
   VL53L1CB pads in 2V8 mode after the init.

@@ -28,27 +28,27 @@ constexpr uint16_t kMaskEnable = 0x8000 | 0x0001;
 
 volatile bool g_alert = false;
 
-void onAlert() {                  // GP7, falling edge of the INA226 ALERT output
+void onAlert() {                  // I_ALERT, falling edge of the INA226 ALERT output
   motorHardCut();                 // PWM low, then Q5 open: no wait for the loop
   g_alert = true;
 }
 }  // namespace
 
 bool CurrentMonitor::writeReg(uint8_t reg, uint16_t value) {
-  Wire.beginTransmission((uint8_t)INA226_I2C_ADDR);
-  Wire.write(reg);
-  Wire.write((uint8_t)(value >> 8));
-  Wire.write((uint8_t)value);
-  return Wire.endTransmission() == 0;
+  INA_WIRE.beginTransmission((uint8_t)INA226_I2C_ADDR);
+  INA_WIRE.write(reg);
+  INA_WIRE.write((uint8_t)(value >> 8));
+  INA_WIRE.write((uint8_t)value);
+  return INA_WIRE.endTransmission() == 0;
 }
 
 bool CurrentMonitor::readReg(uint8_t reg, uint16_t& value) {
-  Wire.beginTransmission((uint8_t)INA226_I2C_ADDR);
-  Wire.write(reg);
-  if (Wire.endTransmission(false) != 0) return false;
-  if (Wire.requestFrom((uint8_t)INA226_I2C_ADDR, (uint8_t)2) != 2) return false;
-  int hi = Wire.read();
-  int lo = Wire.read();
+  INA_WIRE.beginTransmission((uint8_t)INA226_I2C_ADDR);
+  INA_WIRE.write(reg);
+  if (INA_WIRE.endTransmission(false) != 0) return false;
+  if (INA_WIRE.requestFrom((uint8_t)INA226_I2C_ADDR, (uint8_t)2) != 2) return false;
+  int hi = INA_WIRE.read();
+  int lo = INA_WIRE.read();
   if (hi < 0 || lo < 0) return false;
   value = (uint16_t)(((uint16_t)hi << 8) | (uint8_t)lo);
   return true;
