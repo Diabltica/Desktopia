@@ -73,14 +73,14 @@ sets the PCB track width, clearance and via: see *PCB rules*.
 
 | Block | Parts | Notes |
 |---|---|---|
-| 24 V input | J1 (5.08 mm pluggable terminal, 15 A), D2 SMBJ28A (600 W TVS), C6 (100 µF 50 V bulk), C5 (10 µF 50 V ceramic), TP5 | J1 carries the full motor current. D2 clamps motor and hot-plug spikes below the 40 V absolute maximum of U2 and U6 |
+| 24 V input | J1 (5.08 mm pluggable terminal, 15 A), D2 SMBJ28A (600 W TVS), C6 (100 µF 50 V bulk), C5 (10 µF 50 V ceramic), TP5 | J1 carries the full motor current. D2 clamps motor and supply spikes: 45 V at its full 13 A pulse, so only the smaller ones stay under the 40 V absolute maximum of U2 and U6; C6 damps the hot-plug ringing |
 | 24 V → 5 V | U2 TPS5430 (3 A buck), L1 22 µH (1.8 A, shielded), D1 SS34 (3 A), C3 10 nF (boot), C7 + C8 (2 × 47 µF ceramic), R4 / R7 (10k / 3.3k → 4.92 V), C4 / R9 / C12 / C11 (compensation) | 1.5 A available. ENA left open, see *Known issues* |
 | Motor current | R23 2 mΩ 3 W shunt, U6 INA226 (I2C 0x40 on its own bus, supplied at 3.3 V), C22, R25, C23, R33 / R34 (I2C pull-ups) | ±41 A full scale; alert on GP27 (R25 4.7k pull-up to +3V3, C23 100 pF against motor spikes). The firmware cuts the PWM and Q5 on an alert |
-| Motor supply switch | Q5 IPD90P04P4-05 (P-MOSFET, −40 V, 4.7 mΩ, TO-252), Q4 BSS138 (gate driver), R21 / R20 100k (gate divider), R22 10k (pull-down), D3 BZT52C15 (V<sub>GS</sub> clamp), C21 100 nF 50 V (soft start), D4 SS34, TP13 | no relay. `MOTOR_PWR` (GP12) high → Q4 on → V<sub>GS</sub> −12 V → J5 powered. R22 keeps it off while the MCU is in reset or blank. See *Power* |
-| MCU | U4 RP2040 (QFN-56), U8 W25Q128JVSIQ (16 MB QSPI flash), Y1 12 MHz (C15 / C16 33 pF, R32 1k), decoupling C13 / C14 / C17 / C19 / C33-C41 (0402), BOOT1 + R31 (BOOTSEL), RST1 + R12 (RUN), TP4 / TP7 (SWD), TP11 (RUN) | the standard Raspberry Pi minimal design, as on the HMI board. USB bootloader in ROM: BOOT1 held at reset → USB drive. 3.3 V I/O, none of them 5 V tolerant |
-| 3.3 V | U9 XC6206P332MR (from +5V), C42 / C43, TP10 | RP2040, flash, RS-485 transceiver, INA226: about 50 mA |
+| Motor supply switch | Q5 IPD90P04P4-05 (P-MOSFET, −40 V, 4.7 mΩ, TO-252), Q4 BSS138 (gate driver), R21 / R20 100k (gate divider), R22 10k (pull-down), D3 BZT52C15 (V<sub>GS</sub> clamp), C21 22 nF 50 V (soft start), C44 1 µF (gate-source, keeps Q5 off at plug-in), D4 SS34, TP13 | no relay. `MOTOR_PWR` (GP20) high → Q4 on → V<sub>GS</sub> −12 V → J5 powered. R22 keeps it off while the MCU is in reset or blank. See *Power* |
+| MCU | U4 RP2040 (QFN-56), U8 W25Q128JVSIQ (16 MB QSPI flash), Y1 12 MHz (C15 / C16 33 pF, R32 1k), decoupling C13 / C14 / C17 / C19 / C33-C41 (0402), BOOT1 + R31 (BOOTSEL), RST1 + R12 (RUN), TP11 (RUN) | the standard Raspberry Pi minimal design, as on the HMI board. USB bootloader in ROM: BOOT1 held at reset → USB drive. SWD is not brought out. 3.3 V I/O, none of them 5 V tolerant |
+| 3.3 V | U9 XC6206P332MR (from +5V), C42 / C43 | RP2040, flash, RS-485 transceiver, INA226, and U1 (height sensor LDO): about 70 mA |
 | USB | J3 USB-C (G-Switch GT-USB-7010ASV), R13 / R15 22 Ω, R18 / R19 5.1k on CC, D5 SS34 | flashing, debug logs and bench power: VBUS feeds +5V through D5 (logic, sensor and HMI board, not the motor). See *Power* |
-| Height sensor | U3 VL53L1CB, U1 XC6206P282 (2.8 V LDO), Q1 / Q2 / Q3 BSS138 (3.3 V ↔ 2.8 V level shifters: SCL, SDA, GPIO1), R1 / R5 / R10 (3.3 V side), R2 / R6 / R11 (2.8 V side), R8, TP15-TP17 | XSHUT tied high (R8). GPIO1 (data ready) reaches GP11 as `TOF_INT` through Q3. See *I2C bus* |
+| Height sensor | U3 VL53L1CB, U1 XC6206P282 (2.8 V LDO, from +3V3), Q1 / Q2 / Q3 BSS138 (3.3 V ↔ 2.8 V level shifters: SCL, SDA, GPIO1), R1 / R5 / R10 (3.3 V side), R2 / R6 / R11 (2.8 V side), R8 | XSHUT tied high (R8). GPIO1 (data ready) reaches GP11 as `TOF_INT` through Q3. See *I2C bus* |
 | Motor command | J5 (switched 24 V out, `MOTOR_SW`), J6 (DIR, PWM, GND), R26 / R24 (10k pull-downs on PWM / DIR) | DIR / PWM go to the on-board H-bridge, and to J6 for an external driver (Cytron MD10C R3) when the bridge is bypassed. The pull-downs keep the motor stopped while the MCU is in reset, in the bootloader or blank |
 | H-bridge | U7 DRV8701E (gate driver, PH/EN), Q6 / Q7 / Q8 / Q9 BSC028N06NS (60 V, 2.8 mΩ, SuperSO8), C24 / C25 (2 × 470 µF 50 V low impedance), C26 / C27 (10 µF 50 V), C28 (100 nF, VM), C29 (VCP), C30 (charge pump), C31 / C32 (AVDD / DVDD), R27 / R28 (2 × 2 mΩ 3 W shunt, Kelvin), R29 / R30 (VREF divider), TP14 (SO), J7 (motor), JP2-JP5 (solder jumpers), JP6 (wire link) | PH = `Mdir`, EN = `Mpwm` (up to 100 kHz, 25 kHz planned). EN low = brake. `nSLEEP` (GP18) low = bridge off, `nFAULT` (GP19) = fault. Current limited cycle by cycle at about 14.6 A. See *H-bridge* |
 | HMI link | J4 RJ11 6P6C, U5 SP3485EN (3.3 V RS-485, as on the HMI board), F1 500 mA PTC, R14 / R17 4.7k bias (to +3V3 / GND), R16 120 Ω (not assembled), C18 / C20 | UART1: GP4 TX → DI, GP9 RX ← RO, GP8 DE + /RE (labels `TX` / `RX` / `DE`). See the link section of the firmware README |
@@ -93,7 +93,7 @@ sets the PCB track width, clearance and via: see *PCB rules*.
 | J1 | 24 V supply input | 1 = +24 V, 2 = GND |
 | J3 | USB-C: flashing, debug logs, bench power for the logic | USB 2.0 full speed |
 | J4 | RJ11 cord to the HMI board | 1 = +5 V, 2 = GND, 3 = A, 4 = B, 5 = GND, 6 = +5 V |
-| J5 | supply out to an external motor driver (after the shunt and Q5) | 1 = MOTOR_SW, 2 = GND |
+| J5 | supply out to an external motor driver (after the shunt and Q5) | 1 = GND, 2 = MOTOR_SW (reverse of J1) |
 | J6 | external motor driver command | 1 = DIR (`Mdir`, GP16), 2 = PWM (`Mpwm`, GP17), 3 = GND (the driver's logic ground). 3.3 V logic: the MD10C R3 accepts it |
 | J7 | motor, from the on-board H-bridge | 1 = OUT1 (Q6 / Q7), 2 = OUT2 (Q8 / Q9) |
 
@@ -123,7 +123,7 @@ are not in the assembly BOM. Each header carries its plug in the `Plug` field of
 The MD10C joins its logic and power grounds,
 so the ground wire of J6 runs in parallel with the one of J5. It carries a share of the motor current, set by the ratio
 of the wire resistances: about 10 %, so 1 A at 10 A, with 24 AWG on J6 and 14 AWG on J5 of the same length. The wire
-handles that easily. On the PCB, this current flows from J6 pin 3 to J5 pin 2 (see *PCB: what to do before ordering*).
+handles that easily. On the PCB, this current flows from J6 pin 3 to J5 pin 1 (see *PCB: what to do before ordering*).
 
 ## Power
 
@@ -141,14 +141,16 @@ handles that easily. On the PCB, this current flows from J6 pin 3 to J5 pin 2 (s
   polymer or hybrid capacitor, whose ESR is too low.
 - Motor supply switch (Q5, high side, no relay): the firmware switches the driver on for a move and off after 5 minutes
   without one, or at once on an INA226 alert. R21 / R20 split the 24 V, so Q5 sees V<sub>GS</sub> = −12 V; D3 clamps
-  it at 15 V, under the ±20 V maximum, even with a 28 V input. C21 (gate-drain) makes Q5 turn on in about 15 ms, so the
-  driver's input capacitors charge without an inrush spike; the firmware waits 100 ms before the first PWM. Turning off
-  takes about 20 ms (R21 alone discharges the gate). The firmware only does it with the PWM at 0, so Q5 never opens
+  it at 15 V, under the ±20 V maximum, even with a 28 V input. C21 (gate-drain) slows the turn-on: about 15 to
+  20 ms, with 7 to 8 A into the 940 µF of the bridge (simplified simulation); the firmware waits 100 ms before the
+  first PWM. C44 (gate-source) keeps Q5 off when the 24 V is plugged in live: without it, C21 holds the gate near 0 V
+  while the source rises, and Q5 conducts by itself (about 100 A peak in the same simulation). Turning off takes about
+  150 ms (R21 alone discharges C44). The firmware only does it with the PWM at 0, so Q5 never opens
   under load. On an overcurrent, the PWM cut is what stops the current, and Q5 then isolates the driver. **Q5 is not a
   fuse**: if the driver itself fails short, Q5 opens too slowly to protect it. Keep a fuse (15 A) in the 24 V supply
   cable. D4 clamps J5 when the driver's cable inductance pulls MOTOR_SW below ground at turn-off. The P-MOSFET's body
   diode lets the motor's braking energy flow back to C6 when Q5 is off.
-- 5 V rail (TPS5430): the 3.3 V and 2.8 V regulators, the VREF divider of U7, and the HMI board through F1 (500 mA
+- 5 V rail (TPS5430): the 3.3 V regulator, the VREF divider of U7, and the HMI board through F1 (500 mA
   PTC). L1 (2.05 A saturation, 1.8 A rated) and D1 (3 A) allow 1.5 A, about twice the worst case (HMI at the PTC limit + this board).
 - USB-C (bench power): VBUS feeds +5V through D5 (SS34), so the board runs from a PC or a phone charger without 24 V:
   RP2040, sensor, INA226, transceiver and the HMI board through the cord (about 250 mA at most). The motor cannot
@@ -158,15 +160,20 @@ handles that easily. On the PCB, this current flows from J6 pin 3 to J5 pin 2 (s
   high-side body diode (about 4.3 V on +24V, under its UVLO): it only charges C5 / C6 and feeds the INA226 bus input,
   a few mA. The previous revision tied VBUS straight to +5V, so a PC and the TPS5430 fed each other.
 - 3.3 V rail (U9 XC6206P332, 250 mA): RP2040 (with its internal 1.1 V core regulator, `+1V1`), flash, RS-485
-  transceiver and INA226, about 50 mA: 0.08 W in U9. R12 (RUN), R14 (RS-485 bias), R25 (`I_ALERT`), the INA226
+  transceiver, INA226 and U1 (the 2.8 V regulator, about 20 mA), about 70 mA: 0.12 W in U9. R12 (RUN), R14 (RS-485 bias), R25 (`I_ALERT`), the INA226
   bus pull-ups (R33 / R34) and the 3.3 V side of the I2C level shifters (R1 / R5 / R10) pull up to it.
 - The 5 V output uses ceramic capacitors, so the TPS5430 needs the external compensation of TI's SLVA237 (C4, R9, C12,
   C11). A model of the loop (TPS5430 type III network + LC filter + this network) gives a 14 to 27 kHz crossover and
   more than 60° of phase margin from 0.1 to 1.5 A, with ±25 % on the output capacitance.
-- 2.8 V rail (XC6206P282, ±2 %): VL53L1CB, its pull-ups R2 / R6 / R11 and the gates of Q1 / Q2 / Q3. 2.8 V is the
+- 2.8 V rail (XC6206P282, ±2 %, fed from +3V3): VL53L1CB, its pull-ups R2 / R6 / R11 and the gates of Q1 / Q2 / Q3. 2.8 V is the
   sensor's typical
   supply (recommended 2.6 to 3.5 V, 3.6 V absolute maximum, datasheet DS12385). That leaves 0.7 V of headroom under the
   maximum; 3.3 V would only leave 0.13 V in the worst case.
+  U1 takes its input from +3V3 rather than +5V: 3.23 V minimum in (3.3 V − 2 %) against 2.86 V maximum out leaves
+  0.37 V, above the UMW XC6206P282 dropout (240 mV maximum at 50 mA, 160 mV typical; about 0.1 V at the sensor's
+  20 mA). U1 then dissipates almost
+  nothing and U9 carries the extra 20 mA (0.12 W). With so little headroom U1 rejects less ripple, so some of the
+  RP2040's noise on +3V3 reaches +2V8: harmless for the VL53L1CB.
 
 ## H-bridge
 
@@ -217,12 +224,12 @@ for 15 A and a PWM above hearing (25 kHz), at the lowest part cost.
 - **Bulk**: at 15 A and 50 % duty the input capacitors carry I × √(D (1 − D)) ≈ 7.5 A RMS, far more than C6 (general
   purpose) can. C24 / C25 (2 × 470 µF 50 V, Rubycon ZLJ low impedance series, 10 × 20 mm radial, C2902875) and
   C26 / C27 (10 µF 50 V ceramic) take it. Check their ripple rating in the ZLJ datasheet if the climbs get long;
-  desk moves are short. C24 / C25 sit behind Q5, which is off at plug-in (its body diode blocks), so they play no part
-  in the hot-plug ringing that C6 damps (see *Power*). Q5's 15 ms soft start charges them with about 1.5 A.
+  desk moves are short. C24 / C25 sit behind Q5, which is off at plug-in (C44 holds its gate, its body diode blocks), so they play no part
+  in the hot-plug ringing that C6 damps (see *Power*). Q5's soft start charges them with 7 to 8 A.
 - **Bypass**: to drive the motor with an external driver on J5 / J6 instead, cut JP2-JP5 (bridged solder jumpers on PH,
   EN, nSLEEP, nFAULT) and the JP6 wire link (VM). The bridge is then disconnected, logic and power: a dead DRV8701 or a
   shorted FET cannot load DIR / PWM or `MOTOR_SW`. To bring it back: solder blobs on JP2-JP5, a wire on JP6. JP6 is two
-  1.7 mm holes 6 mm apart for a 1.5 mm² wire (15 A), soldered by hand: it is not in the BOM, so the bridge has
+  2.15 mm holes 6 mm apart for a 1.5 mm² wire (15 A), soldered by hand: it is not in the BOM, so the bridge has
   no VM until it is fitted.
 
 ## I2C buses
@@ -258,15 +265,13 @@ shunt at 13 A.
 
 | TP | Net | TP | Net |
 |---|---|---|---|
-| TP1 | +5V | TP10 | +3V3 |
+| TP1 | +3V3 (U1 input) | TP9 | `TOF_INT` (3.3 V side) |
 | TP2 | +2V8 | TP11 | RUN (ground it to reset) |
 | TP3 | `TOF_SCL` (3.3 V side of Q1) | TP12 | GND |
-| TP4 | SWCLK (RP2040 SWD) | TP13 | MOTOR_SW (driver supply, after Q5) |
-| TP5 | +24V | TP14 | SO of U7: bridge current, V<sub>OFF</sub> + 80 mV/A |
-| TP6 | `TOF_SDA` (3.3 V side of Q2) | TP15 | SCL on the 2.8 V side |
-| TP7 | SWDIO (RP2040 SWD) | TP16 | SDA on the 2.8 V side |
-| TP8 | VL53L1CB XSHUT | TP17 | GPIO1 on the 2.8 V side |
-| TP9 | `TOF_INT` (3.3 V side) | | |
+| TP5 | +24V | TP13 | MOTOR_SW (driver supply, after Q5) |
+| TP6 | `TOF_SDA` (3.3 V side of Q2) | TP14 | SO of U7: bridge current, V<sub>OFF</sub> + 80 mV/A |
+
+TP4, TP7, TP8, TP10 and TP15-TP17 were removed (no room on the PCB): SWD has no access, flash over USB with BOOT1.
 
 ## Assembly (JLCPCB)
 
@@ -290,7 +295,7 @@ So the board is built in three ways:
 
 - **JLCPCB places** (SMD): everything else. Four Extended part numbers are left, none of which has a Basic or Preferred
   substitute: U3 (VL53L1CB, C2970716), U4 (RP2040, C2040), U6 (INA226, C49851), U7 (DRV8701ERGER, C90964). Preferred: D2 (TVS), D3 (Zener), Q1 / Q2 / Q3 / Q4 (BSS138). Everything else is Basic: the H-bridge passives
-  reuse part numbers already on the board (C26 / C27 = C5, C28 / C30 = C21, C29 / C31 / C32 = C1, R29 = R24 (10k),
+  reuse part numbers already on the board (C26 / C27 = C5, C29 / C31 / C32 / C44 = C1, R29 = R24 (10k),
   R30 = R7 (3.3k)), and the MCU block those of the HMI board: U8 W25Q128JVSIQ (C97521, the only Basic flash: an
   Extended 2 MB one costs more with its fee), U9 XC6206P332MR (C5446), Y1 12 MHz (C9002), C15 / C16 33 pF (C1562),
   R31 / R32 1k (C11702), U5 SP3485EN (C8963); D5 = D1 (SS34), BOOT1 = RST1, C42 / C43 = C1 (1 µF), the RP2040
@@ -428,7 +433,8 @@ IPC-2221B. They live in three places:
   0.45 mm with a 0.2 mm hole and a 0.05 mm ring; 0.2 mm hole to hole and hole to copper; 0.3 mm copper to board edge
   (JLCPCB: 0.2 mm for a routed edge); 0.1 mm solder mask web; silkscreen text 1 mm high, 0.15 mm stroke.
 - *Board Setup → Net Classes*: for each class, the routing width, clearance, via and differential pair (table below).
-  The same widths and vias are in the track and via lists of the toolbar.
+  *Board Setup → Pre-defined Sizes* puts them in the toolbar lists: each routing width and DRC minimum of the table
+  (0.15 to 3 mm, so a track can neck down at a pad), the three vias, and the pairs of `Buses` and `Current_sense`.
 - [`desktopia.kicad_dru`](desktopia.kicad_dru) (*Board Setup → Custom Rules*): the DRC minimum width and via size of
   each class, JLCPCB's hole rules, and the clearance exceptions. It replaces the generic JLCPCB template, whose clearance rules
   (0.127 mm between tracks, between pads) overrode the net class clearances: in KiCad a matching custom rule wins.
@@ -458,7 +464,9 @@ IPC-2221B. They live in three places:
   ΔT 30 °C). So draw it as pours on both layers, stitched; the 3 mm width is for short links. A layer change takes
   11 vias of 1.0 / 0.5 mm (1.4 A each at ΔT 20 °C). The DRC minimum of the class is a 0.25 mm track and a 0.6 / 0.3 mm
   via because its nets also reach small pins (U7 VM / SH1 / SH2, U6 pin 8, D4, TP13): DRC cannot tell the 15 A path
-  from a branch, so check its widths and vias by eye.
+  from a branch, so check its widths and vias by eye. **As routed, `MOTOR_SW` (Q5 → JP6) and `VM` (JP6 → Q6) are 3 mm
+  tracks on F.Cu only**: about +25 °C at the 8 A limit of the firmware, +106 °C at 15 A (IPC-2221, pessimistic). Keep
+  the 8 A limit, or widen them before asking for more.
 - **Clearance** (IPC-2221B table 6-1): 0.2 mm for the classes under 15 V (A6, uncoated pads: 0.13 mm). 0.25 mm for
   the 24 V classes (A6, 16-30 V): `Power_24V`, `Switch_node`, `HV_signal`, `Gate_drive`, and `Current_sense`, whose
   Vin+ / Vin- sit at 24 V (the class also holds `S_P` / `S_N`, the Kelvin pair of the bridge shunts, for its pair
@@ -490,10 +498,10 @@ IPC-2221B. They live in three places:
 
 ## PCB: what to do before ordering
 
-The RP2040 is on the PCB (U4 rotated 180°, routing started; U8, U9, D5, BOOT1, R31 / R32, C33-C43 and the SWD test
-points still wait outside the board). The GPIO map was then chosen for that placement (November 22, 2026, below): run
-*Update PCB from Schematic* (F8) once more. It adds R33 / R34 (INA226 bus pull-ups), moves the U4 pads to their new
-nets, splits `SDA` / `SCL` into `TOF_SDA` / `TOF_SCL` and `INA_SDA` / `INA_SCL`, and names the RS-485 nets `RX` /
+The PCB is routed: on December 29, 2026 the DRC finds no unconnected item and no difference with the schematic, only
+silkscreen warnings (136). The notes below are those of the routing. The GPIO map was chosen for the placement
+(November 22, 2026, below), with an *Update PCB from Schematic* (F8). It added R33 / R34 (INA226 bus pull-ups), moved the U4 pads to their new
+nets, split `SDA` / `SCL` into `TOF_SDA` / `TOF_SCL` and `INA_SDA` / `INA_SCL`, and named the RS-485 nets `RX` /
 `TX` / `DE`. Tracks drawn on a net that changed (the I2C branches at the ToF and at U6, the old ATmega and J2 copper)
 can be left on a stale net: the DRC lists them, reattach or delete them. Place the new parts, and J1 / J5 / J6 / J7
 on the board edge.
@@ -520,8 +528,8 @@ GPIO18-29 on the left side (GPIO18 at the top), and USB, QSPI and the supplies a
   right against it) between `DE` and `TX`, GP24 / GP25 between `INA_SCL` and `INA_SDA`. Still free and reachable:
   GP0-GP3, GP10, GP14 / GP15, GP21 / GP22, GP28 / GP29 (ADC).
 - XIN / XOUT, SWCLK / SWDIO and RUN are on the top side, between `Mdir` and `TOF_SCL`: the crystal (Y1, C15 / C16,
-  R32) belongs right above U4. On the right, where it is now, it would block the RS-485 tracks. Put the SWD test points
-  and the reset circuit (RST1, R12, TP11) above U4 too, or take RUN down on B.Cu. The flash (U8, C39) and BOOT1 / R31
+  R32) belongs right above U4. On the right, where it is now, it would block the RS-485 tracks. Put
+  the reset circuit (RST1, R12, TP11) above U4 too, or take RUN down on B.Cu. The flash (U8, C39) and BOOT1 / R31
   go below U4 (QSPI on the right half of the bottom side); the USB pair leaves from the left half towards J3.
 
 For the layout:
@@ -539,15 +547,15 @@ For the layout:
   of U2, away from the PH node and L1.
 - J1 / J5 / J7 / J6 use the `Desktopia:PluggableHeader_*` footprints: KiCad's Phoenix Contact ones, since the Kefa and
   KANGNEX headers copy them (MSTBA 2,5/2-G-5,08 for J1 / J5, GMSTBA 2,5/2-G-7,62 for J7, MC 1,5/3-G-3,81 for J6;
-  1.4 / 1.4 / 1.2 mm holes), with the mated plug added to the 3D view and its outline on F.Fab (dashed). Check the pin
-  size and the body outline against the drawings of C441236, C441246 and C8406.
+  holes enlarged to 1.6 / 1.6 / 1.4 mm as their datasheets ask), with the mated plug added to the 3D view and its
+  outline on F.Fab (dashed). Check the pin size and the body outline against the drawings of C441236, C441246 and C8406.
 - Put the four headers on the board edge, mating face outwards, with room to pull each plug and to reach its screws.
   Keep J7 away from J1 / J5 and mark them on the silkscreen (24 V IN, 24 V OUT, MOTOR, DIR / PWM / GND).
-- Put J6 next to J5 and connect J6 pin 3 to J5 pin 2 through the ground pour by a short, wide path, away from the
+- Put J6 next to J5 and connect J6 pin 3 to J5 pin 1 through the ground pour by a short, wide path, away from the
   ground of the RP2040 and the sensor: part of the motor current returns that way.
 - Give J1 → R23 → Q5 → J5 and the GND return copper for 15 A (see *PCB rules*): pours, 8.3 mm wide on one layer or
   3.2 mm on both layers at once, in 1 oz copper.
-  Give the drain tab of Q5 a few cm² of copper. Keep D4 between J5 pin 1 and its ground pin, and C21, D3, R21 close
+  Give the drain tab of Q5 a few cm² of copper. Keep D4 between J5 pin 2 and its ground pin, and C21, C44, D3, R21 close
   to Q5.
 - Route Vin+ / Vin- of the INA226 as a Kelvin pair from the inner side of the R23 pads.
 - H-bridge: keep each leg's switching loop small. The loop is C26 / C27 → high side → low side → `LS_SRC` → R27 /

@@ -10070,7 +10070,7 @@
 		)
 		(uuid "93c41344-fbcb-43eb-9181-99fd81ac1e64")
 	)
-	(text "MOTOR_PWR high: Q5 on (Vgs -12 V). R22 keeps it off in reset.\nC21 / R20: ~15 ms soft start. Cut only with the PWM at 0."
+	(text "MOTOR_PWR high: Q5 on (Vgs -12 V). R22 keeps it off in reset.\nC21 / R20: ~15 ms soft start. C44: Q5 stays off at hot plug.\nCut only with the PWM at 0."
 		(exclude_from_sim no)
 		(at 33.02 191.14 0)
 		(effects
@@ -10183,12 +10183,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0ae3618b-e74e-49d3-b091-095edd9425fa")
-	)
-	(junction
-		(at 317.5 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0cd82c76-0be2-4cad-9541-9e9cf22603c4")
 	)
 	(junction
 		(at 111.76 48.26)
@@ -10654,16 +10648,6 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 60.96) (xy 307.34 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06a0352a-7d22-408e-9b94-ac41262d3a8d")
-	)
-	(wire
-		(pts
 			(xy 309.88 129.54) (xy 309.88 137.16)
 		)
 		(stroke
@@ -10774,16 +10758,6 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 205.74) (xy 48.26 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "140e5ee3-5365-4658-80d7-a7ed9a36ddde")
-	)
-	(wire
-		(pts
 			(xy 36.83 48.26) (xy 36.83 53.34)
 		)
 		(stroke
@@ -10791,16 +10765,6 @@
 			(type default)
 		)
 		(uuid "16979d34-e7ad-473f-acb1-c4fce04947ff")
-	)
-	(wire
-		(pts
-			(xy 307.34 86.36) (xy 322.58 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16de2498-47f1-47a0-9d23-00b6fc1bd534")
 	)
 	(wire
 		(pts
@@ -11325,16 +11289,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 76.2) (xy 332.74 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4475c7ff-5fcd-4964-a726-8142e34a7acf")
-	)
-	(wire
-		(pts
 			(xy 299.72 238.76) (xy 299.72 241.3)
 		)
 		(stroke
@@ -11707,16 +11661,6 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 86.36) (xy 307.34 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "63330678-0d99-4bc7-a46b-818a8f8b9a6d")
-	)
-	(wire
-		(pts
 			(xy 392.43 31.75) (xy 393.7 31.75)
 		)
 		(stroke
@@ -11744,16 +11688,6 @@
 			(type default)
 		)
 		(uuid "6799459b-21e5-4fa8-9db5-e04a6b03dcd0")
-	)
-	(wire
-		(pts
-			(xy 307.34 60.96) (xy 325.12 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67aede34-0800-4dbc-8659-ed0bbabc9e48")
 	)
 	(wire
 		(pts
@@ -12164,16 +12098,6 @@
 			(type default)
 		)
 		(uuid "8e613ccc-5c4a-4549-b645-20f897a898eb")
-	)
-	(wire
-		(pts
-			(xy 302.26 38.1) (xy 307.34 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92b11e51-838c-4a1b-bae9-80f5994d7fed")
 	)
 	(wire
 		(pts
@@ -12777,16 +12701,6 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 38.1) (xy 327.66 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d609fc10-523c-4e4d-96c0-54975e879017")
-	)
-	(wire
-		(pts
 			(xy 294.64 238.76) (xy 294.64 241.3)
 		)
 		(stroke
@@ -12954,16 +12868,6 @@
 			(type default)
 		)
 		(uuid "e2409eba-8719-4fa7-8d01-463e71ba1efe")
-	)
-	(wire
-		(pts
-			(xy 312.42 76.2) (xy 317.5 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e27d6703-2376-4526-b577-9f4f6c84a57b")
 	)
 	(wire
 		(pts
@@ -13247,7 +13151,7 @@
 		(uuid "033d3e4b-34d9-4c16-b032-399a06252e24")
 	)
 	(label "MOTOR_24V"
-		(at 30.48 205.74 0)
+		(at 55.88 223.52 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13515,6 +13419,262 @@
 			(justify left bottom)
 		)
 		(uuid "ffae83e7-88cd-4914-8396-a8bf2f0ec955")
+	)
+	(no_connect
+		(at 180.34 175.26)
+		(uuid "694f7465-3543-4c00-a2ed-ad84baadc1d1")
+	)
+	(no_connect
+		(at 180.34 177.8)
+		(uuid "9698508a-846a-4056-9ef2-508464e86b04")
+	)
+	(wire
+		(pts
+			(xy 312.42 76.2) (xy 332.74 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bfe1080-081f-4c0e-be79-1e406eb4c4d1")
+	)
+	(wire
+		(pts
+			(xy 243.84 88.9) (xy 251.46 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "530cc102-2ea6-44ba-88f4-f8a4e774d276")
+	)
+	(wire
+		(pts
+			(xy 302.26 38.1) (xy 327.66 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c942628d-34ce-418e-bfc8-3df4acf2e0ec")
+	)
+	(wire
+		(pts
+			(xy 302.26 60.96) (xy 325.12 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dce0a42f-02da-4f5b-a066-fed93724e4a2")
+	)
+	(wire
+		(pts
+			(xy 302.26 86.36) (xy 322.58 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3173e71-c620-4ce5-978d-52410c3468ba")
+	)
+	(wire
+		(pts
+			(xy 35.56 195.58) (xy 48.26 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91f900cc-a88f-46b1-a309-141112584cda")
+	)
+	(wire
+		(pts
+			(xy 35.56 195.58) (xy 35.56 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10a1fddc-043a-43a1-88ef-4d5f5f0a9b10")
+	)
+	(wire
+		(pts
+			(xy 35.56 203.2) (xy 35.56 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39476e70-ebc5-4cf2-a2fc-22481b3b5c7b")
+	)
+	(wire
+		(pts
+			(xy 29.21 205.74) (xy 35.56 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7b39fc9-9cd3-40d1-bcae-47104a929285")
+	)
+	(wire
+		(pts
+			(xy 35.56 205.74) (xy 48.26 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b56e3cbc-e25a-40ce-86d1-5d246c4487aa")
+	)
+	(junction
+		(at 48.26 195.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d0aa6db5-2fb4-49d2-a0a4-3337312b8412")
+	)
+	(junction
+		(at 35.56 205.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3ab935d0-79bd-49b2-81b2-aeb5a346ed13")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 35.56 200.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "272ab444-00aa-4d5e-bc66-67d680086c21")
+		(property "Reference" "C44"
+			(at 34.29 199.644 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1uF"
+			(at 34.29 202.184 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "jlcpcb PartNumber" "C52923"
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "CL05A105KA5NQNC"
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "25V X5R"
+			(at 35.56 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f194932b-c185-44ff-a345-10a12de241cf")
+		)
+		(pin "2"
+			(uuid "538aff2e-fad9-43b7-a401-3252bdb7f870")
+		)
+		(instances
+			(project "desktopia"
+				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
+					(reference "C44")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Sensor_Energy:INA226")
@@ -16120,85 +16280,6 @@
 			(project "desktopia"
 				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
 					(reference "#PWR015")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 317.5 76.2 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1e609bc5-3221-42e2-8594-bd6e457d9550")
-		(property "Reference" "TP8"
-			(at 317.5 84.582 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 320.04 80.7719 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 312.42 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 312.42 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 317.5 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4d7143e6-7e97-436f-88ba-1d36247ccd71")
-		)
-		(instances
-			(project "desktopia"
-				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
-					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -19429,7 +19510,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "22nF"
 			(at 72.39 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19473,7 +19554,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331"
+		(property "LCSC" "C1532"
 			(at 73.66 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -19484,7 +19565,7 @@
 				)
 			)
 		)
-		(property "jlcpcb PartNumber" "C307331"
+		(property "jlcpcb PartNumber" "C1532"
 			(at 73.66 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -19495,7 +19576,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 73.66 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -19506,7 +19587,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CL05B104KB54PNC"
+		(property "Manufacturer Part" "0402B223K500NT"
 			(at 73.66 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -23163,7 +23244,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
+		(lib_id "power:+3V3")
 		(at 368.3 29.21 0)
 		(unit 1)
 		(body_style 1)
@@ -23184,7 +23265,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "+3V3"
 			(at 368.3 24.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23216,7 +23297,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 368.3 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -33096,184 +33177,6 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 180.34 175.26) (xy 177.8 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c88cecd7-53e2-4460-8b99-32b48738b879")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 177.8 175.26 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8b471d78-0c13-485e-b89f-4ab6bee2ef81")
-		(property "Reference" "TP4"
-			(at 176.53 172.212 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 175.26 170.6881 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 182.88 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 177.8 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "600451c3-142c-4762-8e02-2f80e6d2bbea")
-		)
-		(instances
-			(project "desktopia"
-				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
-					(reference "TP4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 180.34 177.8) (xy 177.8 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f5ab223-b734-4c7d-97e9-94527280708d")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 177.8 177.8 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7e6aa9d3-7c30-49d5-8f2f-7bbbb1f4e5b5")
-		(property "Reference" "TP7"
-			(at 176.53 180.848 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 180.34 182.3719 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 172.72 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 177.8 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bc645cb0-1696-4b12-840e-3ea358ca0997")
-		)
-		(instances
-			(project "desktopia"
-				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(text "MCU: RP2040, QSPI flash, USB"
 		(exclude_from_sim no)
 		(at 186.69 49.53 0)
@@ -36060,105 +35963,6 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 243.84 88.9) (xy 246.38 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b559789d-1b0d-4229-af0a-b41979aa2aaa")
-	)
-	(wire
-		(pts
-			(xy 246.38 88.9) (xy 251.46 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7822aa93-8f22-456d-b64a-58481b4732d5")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 246.38 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bb74559c-8041-49d7-8d4d-c89d6668e569")
-		(property "Reference" "TP10"
-			(at 245.11 85.852 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 243.84 84.3281 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 246.38 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f4767901-c7fa-457b-a4eb-58aaeb204b4e")
-		)
-		(instances
-			(project "desktopia"
-				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
-					(reference "TP10")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(symbol
 		(lib_id "power:+3V3")
 		(at 251.46 88.9 0)
@@ -36437,7 +36241,7 @@
 			)
 		)
 	)
-	(text "Decoupling, one per pin, next to it on the PCB:\nC13 C14 C33-C36 IOVDD x6, C37 USB_VDD, C38 ADC_AVDD,\nC19 VREG_VIN, C39 flash, C17 C40 DVDD x2, C41 VREG_VOUT.\nBOOT1 held at reset: USB drive (UF2). SWD: TP4, TP7, TP12.\nD5: USB-C feeds +5V (logic and HMI, not the motor) without\n24 V. With 24 V the TPS5430 (4.92 V) takes over."
+	(text "Decoupling, one per pin, next to it on the PCB:\nC13 C14 C33-C36 IOVDD x6, C37 USB_VDD, C38 ADC_AVDD,\nC19 VREG_VIN, C39 flash, C17 C40 DVDD x2, C41 VREG_VOUT.\nBOOT1 held at reset: USB drive (UF2). SWD: not wired.\nD5: USB-C feeds +5V (logic and HMI, not the motor) without\n24 V. With 24 V the TPS5430 (4.92 V) takes over."
 		(exclude_from_sim no)
 		(at 175.26 195.58 0)
 		(effects
@@ -37194,12 +36998,6 @@
 		(color 0 0 0 0)
 		(uuid "98cbd4a4-21ef-498e-8dcc-8d1e27b3de99")
 	)
-	(junction
-		(at 246.38 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a7c84628-9bbd-4906-a0bd-e7ca929d72bf")
-	)
 	(symbol
 		(lib_id "Transistor_FET:BSS138")
 		(at 292.1 35.56 90)
@@ -37913,243 +37711,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 307.34 38.1 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "001754d4-3327-4fca-923b-d2bf199037a0")
-		(property "Reference" "TP15"
-			(at 305.054 43.688 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 309.88 42.6719 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 302.26 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 302.26 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 307.34 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "622a35da-4ee1-4ab6-9f9b-45164a9de647")
-		)
-		(instances
-			(project "desktopia"
-				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
-					(reference "TP15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 307.34 60.96 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "da602424-524c-4184-a476-5a9f484bdcbe")
-		(property "Reference" "TP16"
-			(at 305.308 66.548 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 309.88 65.5319 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 302.26 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 302.26 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 307.34 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "960128b3-7eb9-417f-9a8b-7955335f06cb")
-		)
-		(instances
-			(project "desktopia"
-				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
-					(reference "TP16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 307.34 86.36 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4a47e18e-4090-4e53-8c95-4ecafbb2c93c")
-		(property "Reference" "TP17"
-			(at 305.308 91.694 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 309.88 90.9319 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 302.26 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 302.26 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 307.34 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3f07e7dc-d266-4065-9ed6-d2e02120d43c")
-		)
-		(instances
-			(project "desktopia"
-				(path "/13d6a049-bc80-428a-a714-ab409fbf3848"
-					(reference "TP17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 276.86 78.74 0)
 		(unit 1)
@@ -38612,18 +38173,6 @@
 		)
 	)
 	(junction
-		(at 307.34 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "00b62e8c-3565-4e39-b916-f920a3c08ec1")
-	)
-	(junction
-		(at 307.34 86.36)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "148d19e8-8e7a-4a41-beab-579ea46870db")
-	)
-	(junction
 		(at 276.86 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -38634,12 +38183,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "54d35a34-5007-495c-9db2-97dfd78e53e1")
-	)
-	(junction
-		(at 307.34 38.1)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5e235f0b-6108-4ab5-a0af-8e60acf303b3")
 	)
 	(junction
 		(at 276.86 38.1)

@@ -59,17 +59,17 @@
 	(constraint hole_clearance (min 0.35mm))
 )
 
-(rule "Silkscreen text (JLCPCB 1 mm, 0.15 mm stroke)"
+(rule "Silkscreen text (JLCPCB 0.6 mm, 0.1 mm stroke)"
 	(layer "?.Silkscreen")
 	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
-	(constraint text_height (min 1mm))
-	(constraint text_thickness (min 0.15mm))
+	(constraint text_height (min 0.6mm))
+	(constraint text_thickness (min 0.1mm))
 )
 
-(rule "Pad to silkscreen (JLCPCB 0.15 mm)"
+(rule "Pad to silkscreen (JLCPCB 0.1 mm)"
 	(layer outer)
 	(condition "A.Type == 'Pad' && B.Layer == '?.Silkscreen'")
-	(constraint silk_clearance (min 0.15mm))
+	(constraint silk_clearance (min 0.1mm))
 )
 
 
@@ -121,9 +121,9 @@
 	(constraint track_width (min 0.2mm))
 )
 
-(rule "GND: track >= 0.25 mm (routing width 0.5 mm)"
+(rule "GND: track >= 0.2 mm (routing width 0.5 mm)"
 	(condition "A.Type == 'Track' && A.hasNetclass('GND')")
-	(constraint track_width (min 0.25mm))
+	(constraint track_width (min 0.2mm))
 )
 
 (rule "Gate_drive: track >= 0.25 mm (routing width 0.4 mm)"

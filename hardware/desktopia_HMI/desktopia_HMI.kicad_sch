@@ -5314,17 +5314,6 @@
 		)
 		(uuid "6c742ba6-c658-43c2-be33-48b8ae968326")
 	)
-	(text "SWD: TP4 SWCLK, TP3 SWDIO, TP1 GND, TP2 RUN"
-		(exclude_from_sim no)
-		(at 160.02 168.91 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "6f6ab2d5-0c7e-419a-bced-3eb037818902")
-	)
 	(text "+3V3 (XC6206)"
 		(exclude_from_sim no)
 		(at 26.67 194.31 0)
@@ -5488,24 +5477,6 @@
 		(uuid "097684eb-0526-4e2f-a611-ffcc0db23e86")
 	)
 	(junction
-		(at 289.56 179.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "157f01ab-9b18-4ca2-9e1a-48f03f9bd5d0")
-	)
-	(junction
-		(at 289.56 173.99)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "15e99ad7-543c-45ce-9823-fe9bf6999fa7")
-	)
-	(junction
-		(at 289.56 168.91)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "26e95897-4f38-465b-bd4d-86bceeeb8831")
-	)
-	(junction
 		(at 114.3 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5528,12 +5499,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4fce8372-2a95-4cb8-95e0-d2864db4fe9f")
-	)
-	(junction
-		(at 289.56 185.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "56881a1f-8fc4-46ef-b0fd-b52f44c4318b")
 	)
 	(junction
 		(at 88.9 132.08)
@@ -5624,18 +5589,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e336e1fd-24f8-4dd5-93b9-aa47022bb483")
-	)
-	(junction
-		(at 187.96 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e379945b-a691-4e2c-b16a-10c6369318b1")
-	)
-	(junction
-		(at 289.56 163.83)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e8c804ea-cae9-4008-b695-3fb49d58b04f")
 	)
 	(junction
 		(at 238.76 66.04)
@@ -5977,26 +5930,6 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 152.4) (xy 200.66 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e0bb778-92d9-4523-b2f8-9131024c9e22")
-	)
-	(wire
-		(pts
-			(xy 259.08 173.99) (xy 289.56 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fa1c356-dcdb-404c-be46-25d1104a6e19")
-	)
-	(wire
-		(pts
 			(xy 165.1 121.92) (xy 200.66 121.92)
 		)
 		(stroke
@@ -6167,16 +6100,6 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 93.98) (xy 187.96 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52d64152-0120-42d3-a326-82d4bddc3ea7")
-	)
-	(wire
-		(pts
 			(xy 283.21 106.68) (xy 251.46 106.68)
 		)
 		(stroke
@@ -6237,16 +6160,6 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 179.07) (xy 289.56 179.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5c6e8ebf-145a-4ca7-a652-ea4b4e7a9092")
-	)
-	(wire
-		(pts
 			(xy 307.34 81.28) (xy 317.5 81.28)
 		)
 		(stroke
@@ -6264,16 +6177,6 @@
 			(type default)
 		)
 		(uuid "60d49d54-b184-4807-b174-f1b04b9ac246")
-	)
-	(wire
-		(pts
-			(xy 289.56 168.91) (xy 302.26 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "610b6cd5-d490-4425-bb82-26490a0bb83a")
 	)
 	(wire
 		(pts
@@ -6297,16 +6200,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 168.91) (xy 289.56 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6acebdc4-15a1-4f07-b8bc-d66c6857cabf")
-	)
-	(wire
-		(pts
 			(xy 278.13 125.73) (xy 278.13 111.76)
 		)
 		(stroke
@@ -6314,16 +6207,6 @@
 			(type default)
 		)
 		(uuid "6af77c13-9f96-4f54-983d-5c62dae7ae39")
-	)
-	(wire
-		(pts
-			(xy 289.56 173.99) (xy 299.72 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6b225edb-a8fd-48bf-9974-1d0d534970e1")
 	)
 	(wire
 		(pts
@@ -6337,16 +6220,6 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 185.42) (xy 289.56 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6dff1a40-b543-4225-85cc-87be7ae1acb5")
-	)
-	(wire
-		(pts
 			(xy 266.7 91.44) (xy 274.32 91.44)
 		)
 		(stroke
@@ -6354,16 +6227,6 @@
 			(type default)
 		)
 		(uuid "70bdc58d-81f4-4d94-b19b-8082a9598a92")
-	)
-	(wire
-		(pts
-			(xy 195.58 149.86) (xy 200.66 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "70f75c8f-6c28-4e13-9638-707e61aa7501")
 	)
 	(wire
 		(pts
@@ -6477,16 +6340,6 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 163.83) (xy 304.8 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85ab5b87-95c3-4456-a10d-fe6ffffc38aa")
-	)
-	(wire
-		(pts
 			(xy 316.23 125.73) (xy 316.23 133.35)
 		)
 		(stroke
@@ -6504,16 +6357,6 @@
 			(type default)
 		)
 		(uuid "880d92ee-3575-4f7c-b3d3-38a594a1ea99")
-	)
-	(wire
-		(pts
-			(xy 289.56 185.42) (xy 317.5 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8871c971-aab2-408e-920a-7b199ab66e28")
 	)
 	(wire
 		(pts
@@ -6574,16 +6417,6 @@
 			(type default)
 		)
 		(uuid "968b92f5-70d6-492e-bbb7-bbc34e761002")
-	)
-	(wire
-		(pts
-			(xy 289.56 179.07) (xy 297.18 179.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c3cbf3d-5de3-49db-b8db-9e041eb7b9ea")
 	)
 	(wire
 		(pts
@@ -6967,16 +6800,6 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 163.83) (xy 289.56 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb95bac4-0fde-4a1f-8408-f892c65890cd")
-	)
-	(wire
-		(pts
 			(xy 266.7 78.74) (xy 266.7 91.44)
 		)
 		(stroke
@@ -7115,82 +6938,63 @@
 		)
 		(uuid "f691f83c-32e7-4ee8-9004-feb4254755fe")
 	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 289.56 185.42 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "008e961c-2b6c-4506-a6d2-2f2d0fc3f1ea")
-		(property "Reference" "TP9"
-			(at 293.37 188.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+	(no_connect
+		(at 200.66 152.4)
+		(uuid "1afac773-916e-4859-a6d2-a1fc480239e6")
+	)
+	(no_connect
+		(at 200.66 149.86)
+		(uuid "e62eb3ca-6c7c-4dab-a72e-1da3ec819f0f")
+	)
+	(wire
+		(pts
+			(xy 264.16 163.83) (xy 304.8 163.83)
 		)
-		(property "Value" "TestPoint"
-			(at 289.56 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 289.56 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(uuid "f887fd95-d869-41b2-ae69-cf765470d028")
+	)
+	(wire
+		(pts
+			(xy 261.62 168.91) (xy 302.26 168.91)
 		)
-		(property "Datasheet" ""
-			(at 289.56 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Description" "test point"
-			(at 289.56 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(uuid "684296b0-b5d0-4fd2-abcc-0021ac64ad59")
+	)
+	(wire
+		(pts
+			(xy 259.08 173.99) (xy 299.72 173.99)
 		)
-		(pin "1"
-			(uuid "0a72e4be-1e9c-4296-b8a8-9790ecf03e15")
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP9")
-					(unit 1)
-				)
-			)
+		(uuid "b4dd150f-9922-48f4-ba51-fc539be0bfe5")
+	)
+	(wire
+		(pts
+			(xy 266.7 179.07) (xy 297.18 179.07)
 		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fd65683-b445-4dd2-aa89-e53c9c2400b8")
+	)
+	(wire
+		(pts
+			(xy 256.54 185.42) (xy 317.5 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c89caf88-3d65-4abb-a287-3752e0b32a1b")
 	)
 	(symbol
 		(lib_id "MCU_RaspberryPi:RP2040")
@@ -7719,83 +7523,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 289.56 168.91 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0783f862-6beb-4f67-bc23-d6c72479a289")
-		(property "Reference" "TP6"
-			(at 293.37 165.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 289.56 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 289.56 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 289.56 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b82b43c9-aceb-4e92-811b-767d860bbcd3")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 294.64 68.58 0)
 		(unit 1)
@@ -8053,83 +7780,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 180.34 157.48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "10910c9c-b699-406b-b685-3bfbadbb1168")
-		(property "Reference" "TP1"
-			(at 180.34 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 180.34 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 180.34 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 180.34 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 180.34 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "80533bac-d005-41c9-a876-26466a353d0f")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 154.94 43.18 0)
 		(unit 1)
@@ -8381,83 +8031,6 @@
 			(project "desktopia_HMI"
 				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
 					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 180.34 157.48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1b998980-6a6b-4709-b170-2bb41b6e3de8")
-		(property "Reference" "#PWR027"
-			(at 180.34 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 180.34 161.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 180.34 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 180.34 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 180.34 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ed077273-3083-4060-b353-bc1d4b938e14")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -9663,83 +9236,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 289.56 163.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "46bc834e-81fc-4e5c-8ac1-794af9a4c046")
-		(property "Reference" "TP5"
-			(at 293.37 160.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 289.56 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 289.56 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 289.56 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9caca448-e31b-4b1d-a45c-9ca9e769c06f")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 306.07 133.35 0)
 		(mirror y)
@@ -10732,83 +10228,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 182.88 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "66927218-7f76-4f24-ae37-5e03bcf40194")
-		(property "Reference" "TP2"
-			(at 182.88 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 182.88 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 182.88 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 182.88 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0ffc6799-a7e5-47f6-838b-70166a6a4182")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
 		(at 34.29 160.02 0)
 		(unit 1)
@@ -11063,83 +10482,6 @@
 			(project "desktopia_HMI"
 				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
 					(reference "C11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 195.58 149.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7029ace9-27d7-423a-b082-c8ef9251fd7e")
-		(property "Reference" "TP4"
-			(at 191.77 146.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 195.58 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 195.58 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 195.58 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ece504d9-3052-4c95-90a9-1da8d750287a")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -14300,83 +13642,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 289.56 179.07 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c357873a-88ab-439e-ac42-9c5217f718f1")
-		(property "Reference" "TP8"
-			(at 293.37 175.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 289.56 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 289.56 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 289.56 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b1c1b74e-1519-4d9d-a514-0dca46e0a9eb")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 199.39 40.64 0)
 		(unit 1)
@@ -15624,83 +14889,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 289.56 173.99 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dc392e95-b1c0-4462-80f0-eb3ae0f81a52")
-		(property "Reference" "TP7"
-			(at 293.37 170.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 289.56 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 289.56 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 289.56 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bfbca707-d28a-4e60-9929-3de748d58b88")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 314.96 76.2 270)
 		(unit 1)
@@ -15953,83 +15141,6 @@
 			(project "desktopia_HMI"
 				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
 					(reference "#PWR026")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 152.4 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "decc8844-45b1-4d49-a3be-9e231d8d9f5b")
-		(property "Reference" "TP3"
-			(at 190.5 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 190.5 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6c481051-1791-4697-a316-1c06f01312c7")
-		)
-		(instances
-			(project "desktopia_HMI"
-				(path "/6f1b3c52-8d0e-4a51-9c7a-2e4b7d9a1c30"
-					(reference "TP3")
 					(unit 1)
 				)
 			)

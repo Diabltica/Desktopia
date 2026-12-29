@@ -1,6 +1,6 @@
 """Builds the Desktopia.pretty/PluggableHeader_*.kicad_mod footprints of the motherboard's pluggable terminal blocks
 (J1 / J5 / J6 / J7): KiCad's Phoenix Contact header footprints (the Kefa KF2EDGRC and KANGNEX 15EDGRC headers copy
-them), same pads and outlines, with two 3D models: KiCad's header and the mated plug of pluggable_plug_3d.py.
+them), same pads and outlines, holes drilled to the Kefa / KANGNEX datasheets (DRILL), with two 3D models: KiCad's header and the mated plug of pluggable_plug_3d.py.
 The plug's outline is drawn on F.Fab: it stands out of the courtyard, past the board edge.
 
 usage: python pluggable_header_fp.py [out dir]
@@ -34,6 +34,13 @@ FOOTPRINTS = [
      "Phoenix MC 1,5/3-G-3,81 footprint), with its WJ15EDGK-3.81-03P plug in the 3D view",
      "terminal block pluggable 15EDG WJ15EDGRC MC 3.81mm plug"),
 ]
+
+# Hole diameter, mm: Phoenix has 1.4 / 1.4 / 1.2; Kefa asks for 1.6 (1.0 mm pins), KANGNEX for 1.4 (0.8 mm pins)
+DRILL = {
+    "PluggableHeader_2EDGRC_1x02_P5.08mm_Horizontal": "1.6",
+    "PluggableHeader_2EDGRC_1x02_P7.62mm_Horizontal": "1.6",
+    "PluggableHeader_15EDGRC_1x03_P3.81mm_Horizontal": "1.4",
+}
 
 MODEL = """	(model "%s"
 		(offset
@@ -70,6 +77,7 @@ def main():
         s = re.sub(r'\(generator "[^"]*"\)', '(generator "pluggable_header_fp.py")', s, count=1)
         s = re.sub(r'\(descr "[^"]*"\)', '(descr "%s")' % descr, s, count=1)
         s = re.sub(r'\(tags "[^"]*"\)', '(tags "%s")' % tags, s, count=1)
+        s = re.sub(r'\(drill [\d.]+\)', '(drill %s)' % DRILL[name], s)
         header_model = re.search(r'\t\(model "([^"]+)"', s).group(1)
         s = s[:s.index('\t(model "')].rstrip('\n') + '\n'
         x0, x1, yf, yt, yr, zb, zt = outline(PLUGS[plug])
